@@ -1,0 +1,26 @@
+# Local infrastructure for ReplayMart (the sample app ReplayGuard tests).
+# Start: npm run infra:up    Stop and wipe: npm run infra:down
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: replaymart
+      POSTGRES_PASSWORD: replaymart
+      POSTGRES_DB: replaymart
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U replaymart -d replaymart"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

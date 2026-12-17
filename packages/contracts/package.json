@@ -1,0 +1,9 @@
+{
+  "name": "@replayguard/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared types and rules every ReplayGuard stage builds against.",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}
