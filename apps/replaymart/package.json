@@ -1,0 +1,22 @@
+{
+  "name": "@replayguard/replaymart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sample e-commerce backend that ReplayGuard tests. Contains intentional reliability bugs.",
+  "scripts": {
+    "start:api": "tsx src/server.ts",
+    "start:worker": "tsx src/worker.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/pg": "^8.23.1",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.15",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
