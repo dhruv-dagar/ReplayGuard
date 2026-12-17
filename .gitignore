@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+.scannerwork/
+.omega/
+.tirion/
+*.db
+*.sqlite*
+*.log
