@@ -1,0 +1,30 @@
+{
+  "name": "replayguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous overnight reliability engineering for Node.js backends: Omega agents run failure experiments, Tirion repairs, SonarQube verifies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down -v"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
