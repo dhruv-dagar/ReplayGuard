@@ -14,7 +14,7 @@ export default defineConfig({
       reportsDirectory: 'coverage',
       include: ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts'],
       // server.ts / worker.ts are process entry points (bootstrap only).
-      exclude: ['**/*.test.ts', '**/index.ts', '**/types.ts', 'apps/*/src/server.ts', 'apps/*/src/worker.ts', 'apps/dashboard/**'],
+      exclude: ['**/*.test.ts', '**/index.ts', '**/types.ts', 'apps/*/src/server.ts', 'apps/*/src/worker.ts', 'packages/*/src/cli.ts', 'apps/dashboard/**'],
     },
   },
 });

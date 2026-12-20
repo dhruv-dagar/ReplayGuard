@@ -23,16 +23,16 @@ Hackathon deadline: **Wed 23 Dec 2026, 11:59 PM IST**. Our target: **finished by
 ## Stages
 | Branch | Scope | Target (IST) |
 |---|---|---|
-| `stage-0-foundation` | Workspaces, TypeScript, Vitest, CI, SonarQube Cloud, Docker Compose, shared contracts | 17 Dec |
-| `stage-1-replaymart` | Sample shop: products, orders, simulated payments, webhook ingestion, BullMQ workers, notifications – with planted reliability bugs | 18 Dec |
-| `stage-2-experiments` | 6 experiments as repeatable invariant checks, Failure Replay bundles, reliability score | 19 Dec |
-| `stage-3-omega-agents` | Omega agent team, checkpoints, resume, run log, pull-the-plug test | 20 Dec |
-| `stage-4-repair-loop` | Tirion headless repair in a git worktree → rerun experiment → tests → SonarQube → protected-test check → retry/give up | 21 Dec |
-| `stage-5-github-schedule` | Draft PRs via Octokit (no duplicates), nightly schedule, regression memory, Morning Report | 21 Dec |
-| `stage-6-dashboard` | Overview + Morning Report, Live Agents (SSE), Failures + Replay, Repairs + evidence | 22 Dec |
+| `stage-0-foundation` | Workspaces, TypeScript, Vitest, CI, SonarQube Cloud, Docker Compose, shared contracts | 17 Dec ✅ |
+| `stage-1-replaymart` | Sample shop: products, orders, simulated payments, webhook ingestion, BullMQ workers, notifications – with planted reliability bugs | 20 Dec AM |
+| `stage-2-experiments` | 6 experiments as repeatable invariant checks, Failure Replay bundles, reliability score | 20 Dec PM |
+| `stage-3-omega-agents` | Omega agent team, checkpoints, resume, run log, pull-the-plug test | 21 Dec AM |
+| `stage-4-repair-loop` | Tirion headless repair in a git worktree → rerun experiment → tests → SonarQube → protected-test check → retry/give up | 21 Dec PM |
+| `stage-5-github-schedule` | Draft PRs via Octokit (no duplicates), nightly schedule, regression memory, Morning Report | 22 Dec AM |
+| `stage-6-dashboard` | Overview + Morning Report, Live Agents (SSE), Failures + Replay, Repairs + evidence (one page if short on time) | 22 Dec PM |
 | `stage-7-submission` | 6-hour run log, README, video, hardening | 23 Dec AM |
 
-Unattended runs: **21 Dec night** (trial) and **22 Dec night** (final; backup if the trial fails).
+Unattended runs: **21 Dec night** (trial with stages 1–4) and **22 Dec night** (final, full pipeline).
 
 ## Cut from the original scope
 Installable GitHub App, PR-triggered testing, Repositories and Experiments pages, Kafka/RabbitMQ, other languages, multi-tenant SaaS.
