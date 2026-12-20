@@ -81,7 +81,7 @@ export interface WorkerDeps {
   pool: Pool; queues: Queues; redisUrl: string; prefix: string; faults: FaultInjector;
   lockDurationMs?: number; stalledIntervalMs?: number;
 }
-export interface Workers { close(): Promise<void> }
+export interface Workers { ready(): Promise<void>; close(): Promise<void> } // ready = every BullMQ worker's waitUntilReady()
 export function startWorkers(deps: WorkerDeps): Workers;
 ```
 Starts one BullMQ `Worker` per queue, passing `lockDuration` and `stalledInterval` when given.
@@ -93,7 +93,7 @@ export function createApp(deps: AppDeps): Express;
 ```
 
 ### `src/server.ts` and `src/worker.ts` (entry points)
-`server.ts`: load config → pool → `migrate` → seed `DEFAULT_PRODUCTS` only if `products` is empty → queues → fault injector from `config.faults` → `createApp` → listen on `config.port`. `worker.ts`: same setup, then `startWorkers`. Both close cleanly on `SIGTERM`/`SIGINT`. Logging with `console` is allowed only in these two files.
+`server.ts`: load config → pool → `migrate` → seed `DEFAULT_PRODUCTS` only if `products` is empty → queues → fault injector from `config.faults` → `createApp` → listen on `config.port`, then print exactly `replaymart api listening on <port>`. `worker.ts`: same setup, then `startWorkers` with `lockDurationMs`/`stalledIntervalMs` from config, `await workers.ready()`, then print exactly `replaymart worker ready`. The Stage 2 experiment engine starts these files as child processes and waits for those lines. Both close cleanly on `SIGTERM`/`SIGINT`. Logging with `console` is allowed only in these two files.
 
 ## HTTP API (JSON, camelCase)
 Product: `{ id, name, priceCents, stock }`. Order: `{ id, productId, quantity, amountCents, status, createdAt }`.
