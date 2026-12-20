@@ -24,7 +24,12 @@ export function loadConfig(env?: NodeJS.ProcessEnv): ReplayMartConfig; // env de
 
 ### `src/faults.ts` – fault injection used by experiments
 ```ts
-export const FAULT_POINTS = ['webhook:after-payment-insert', 'fulfil:after-stock-deducted', 'notify:after-insert'] as const;
+export const FAULT_POINTS = [
+  'webhook:after-payment-insert',
+  'fulfil:after-stock-read',
+  'fulfil:after-stock-deducted',
+  'notify:after-insert',
+] as const;
 export type FaultPointName = (typeof FAULT_POINTS)[number];
 export type FaultMode = { type: 'exit' } | { type: 'throw' } | { type: 'delay'; ms: number };
 export class FaultInjectedError extends Error { constructor(point: FaultPointName) }
@@ -107,7 +112,7 @@ Any unexpected error → `500 { error: 'internal_error' }` (never leak stack tra
 ## Flows
 **Payment webhook:** (1) insert a `payments` row; (2) `await faults.point('webhook:after-payment-insert')`; (3) if `succeeded`: set order `paid` and enqueue `fulfil-order`; if `failed`: set order `cancelled`.
 
-**Fulfil worker (`fulfil-order`):** (1) load the order and the product's current `stock`; (2) if `stock < quantity` → set order `out_of_stock` and stop; (3) `UPDATE products SET stock = $1` where `$1` is the value read in step 1 minus quantity; (4) `await faults.point('fulfil:after-stock-deducted')`; (5) set order `fulfilled`; (6) enqueue `order-fulfilled`.
+**Fulfil worker (`fulfil-order`):** (1) load the order and the product's current `stock`; (2) if `stock < quantity` → set order `out_of_stock` and stop; otherwise `await faults.point('fulfil:after-stock-read')`; (3) `UPDATE products SET stock = $1` where `$1` is the value read in step 1 minus quantity; (4) `await faults.point('fulfil:after-stock-deducted')`; (5) set order `fulfilled`; (6) enqueue `order-fulfilled`.
 
 **Notification worker (`order-fulfilled`):** (1) insert a `notifications` row with type `order-fulfilled`; (2) `await faults.point('notify:after-insert')`.
 
